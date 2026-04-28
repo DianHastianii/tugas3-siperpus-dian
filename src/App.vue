@@ -1,36 +1,44 @@
 <template>
   <div>
+    <!-- NAVBAR -->
     <nav class="navbar">
-      <h2>SiPerpus</h2>
+      <h2>📚 SiPerpus</h2>
 
       <div class="menu">
-        <router-link to="/" class="nav-btn">Beranda</router-link>
-        <router-link to="/katalog" class="nav-btn">Katalog</router-link>
-        <router-link to="/login" class="nav-btn">Masuk Akun</router-link>
+        <RouterLink to="/">Beranda</RouterLink>
+        <RouterLink to="/katalog">Katalog</RouterLink>
+        <RouterLink to="/login">Login</RouterLink>
       </div>
     </nav>
 
-    <router-view />
+    <!-- ISI HALAMAN -->
+    <RouterView />
   </div>
 </template>
 
 <style>
+body {
+  margin: 0;
+  font-family: Arial;
+}
+
 .navbar {
+  background: #2d6cdf;
+  color: white;
+  padding: 15px 30px;
+
   display: flex;
   justify-content: space-between;
-  padding: 15px;
-  background: #eee;
+  align-items: center;
 }
 
 .menu a {
-  margin-left: 10px;
+  color: white;
+  margin-left: 20px;
   text-decoration: none;
-  padding: 8px 12px;
-  border-radius: 8px;
 }
 
-.nav-btn {
-  background: #3b82f6;
-  color: white;
+.menu a:hover {
+  text-decoration: underline;
 }
 </style>

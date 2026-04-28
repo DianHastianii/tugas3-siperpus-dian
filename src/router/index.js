@@ -1,32 +1,15 @@
 import { createRouter, createWebHistory } from 'vue-router'
 
-// Import semua view
-import HomeView from '../views/HomeView.vue'
-import KatalogView from '../views/KatalogView.vue'
-import LoginView from '../views/LoginView.vue'
-import DashboardView from '../views/DashboardView.vue'
+import Home from '../views/Home.vue'
+import Katalog from '../views/Katalog.vue'
+import Login from '../views/Login.vue'
 
-// Daftar route
 const routes = [
-  {
-    path: '/',
-    component: HomeView,
-  },
-  {
-    path: '/katalog',
-    component: KatalogView,
-  },
-  {
-    path: '/login',
-    component: LoginView,
-  },
-  {
-    path: '/dashboard',
-    component: DashboardView,
-  },
+  { path: '/', component: Home },
+  { path: '/katalog', component: Katalog },
+  { path: '/login', component: Login },
 ]
 
-// Buat router
 const router = createRouter({
   history: createWebHistory(),
   routes,
