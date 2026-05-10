@@ -1,56 +1,50 @@
 <template>
-  <div class="login">
-    <h1>Login</h1>
+  <div class="min-h-screen flex items-center justify-center bg-gray-100">
+    <div class="bg-white p-8 rounded-xl shadow-md w-96">
+      <h1 class="text-2xl font-bold mb-6 text-center">Login SiPerpus</h1>
 
-    <input v-model="username" placeholder="Username" />
-    <input v-model="password" type="password" placeholder="Password" />
+      <form @submit.prevent="handleLogin">
+        <input
+          v-model="email"
+          type="email"
+          placeholder="Email"
+          class="w-full border p-3 rounded mb-4"
+        />
 
-    <button @click="login">Masuk</button>
+        <input
+          v-model="password"
+          type="password"
+          placeholder="Password"
+          class="w-full border p-3 rounded mb-4"
+        />
 
-    <p v-if="error" style="color: red">{{ error }}</p>
+        <button class="w-full bg-blue-600 text-white py-3 rounded">Login</button>
+      </form>
+    </div>
   </div>
 </template>
 
-<script>
-export default {
-  data() {
-    return {
-      username: '',
-      password: '',
-      error: '',
-    }
-  },
-  methods: {
-    login() {
-      if (this.username === 'admin' && this.password === '123') {
-        alert('Login berhasil!')
-        this.$router.push('/')
-      } else {
-        this.error = 'Username atau password salah!'
-      }
-    },
-  },
+<script setup>
+import { ref } from 'vue'
+import { useRouter } from 'vue-router'
+import { useAuthStore } from '../stores/auth'
+
+const router = useRouter()
+const authStore = useAuthStore()
+
+const email = ref('')
+const password = ref('')
+
+function handleLogin() {
+  if (email.value === 'admin@siperpus.id' && password.value === 'admin123') {
+    authStore.login({
+      name: 'Admin',
+      email: email.value,
+    })
+
+    router.push('/dashboard')
+  } else {
+    alert('Email atau password salah')
+  }
 }
 </script>
-
-<style scoped>
-.login {
-  text-align: center;
-  margin-top: 50px;
-}
-
-input {
-  display: block;
-  margin: 10px auto;
-  padding: 10px;
-  width: 200px;
-}
-
-button {
-  padding: 10px 15px;
-  background: #2d6cdf;
-  color: white;
-  border: none;
-  border-radius: 6px;
-}
-</style>

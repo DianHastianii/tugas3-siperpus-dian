@@ -1,13 +1,26 @@
 <template>
-  <div style="text-align: center; margin-top: 50px">
-    <h2>Login</h2>
+  <div class="min-h-screen flex items-center justify-center bg-gray-100">
+    <div class="bg-white p-8 rounded-xl shadow-md w-96">
+      <h1 class="text-2xl font-bold mb-6 text-center">Login SiPerpus</h1>
 
-    <!-- INPUT -->
-    <input v-model="username" placeholder="Username" /><br /><br />
-    <input v-model="password" type="password" placeholder="Password" /><br /><br />
+      <form @submit.prevent="handleLogin">
+        <input
+          v-model="email"
+          type="email"
+          placeholder="Email"
+          class="w-full border p-3 rounded mb-4"
+        />
 
-    <!-- BUTTON -->
-    <button @click="login">Login</button>
+        <input
+          v-model="password"
+          type="password"
+          placeholder="Password"
+          class="w-full border p-3 rounded mb-4"
+        />
+
+        <button class="w-full bg-blue-600 text-white py-3 rounded">Login</button>
+      </form>
+    </div>
   </div>
 </template>
 
@@ -15,33 +28,16 @@
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
 
-// STATE
-const username = ref('')
-const password = ref('')
 const router = useRouter()
 
-// FUNCTION LOGIN
-function login() {
-  if (username.value === 'admin' && password.value === '123') {
-    alert('Login berhasil!')
-    router.push('/dashboard') // 🔥 pindah ke dashboard
+const email = ref('')
+const password = ref('')
+
+function handleLogin() {
+  if (email.value === 'admin@siperpus.id' && password.value === 'admin123') {
+    router.push('/dashboard')
   } else {
-    alert('Username atau password salah!')
+    alert('Email atau password salah')
   }
 }
 </script>
-
-<style scoped>
-input {
-  padding: 8px;
-  width: 200px;
-}
-
-button {
-  padding: 8px 16px;
-  background: #3b82f6;
-  color: white;
-  border: none;
-  border-radius: 6px;
-}
-</style>
